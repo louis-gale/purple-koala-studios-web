@@ -38,6 +38,9 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
+      # Pages can take up to a minute to see the finalized artifact.
+      - name: Wait for the Pages artifact to become visible
+        run: sleep 60
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
